@@ -3,7 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package ModeloLogin;
-//import BaseDatosSislab.CConexion; Falta agregar la conexion a la base de datos
+import BaseDatosSislab.ConexionBD; 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -16,8 +16,8 @@ public class UsuarioDAO_Login {
                      "WHERE u.correo = ? AND u.contraseña = ?";
         
         try {
-            //CConexion con = new CConexion(); Falta hacer la conexion a la base de datos
-            Connection acceso = con.establecerConexion();
+            ConexionBD con = new ConexionBD(); 
+            Connection acceso = con.conectar();
             PreparedStatement ps = acceso.prepareStatement(sql);
             ps.setString(1, correo);
             ps.setString(2, password);
