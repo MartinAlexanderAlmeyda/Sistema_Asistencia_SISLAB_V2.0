@@ -31,81 +31,115 @@ public class Login extends javax.swing.JFrame {
         pnlLogin = new javax.swing.JPanel();
         lblImagenLogoLogin = new javax.swing.JLabel();
         lblTituloLogin = new javax.swing.JLabel();
-        jLabel4 = new javax.swing.JLabel();
+        jblCorreo = new javax.swing.JLabel();
         txtUsuario = new javax.swing.JTextField();
-        jLabel5 = new javax.swing.JLabel();
+        jblContraseña = new javax.swing.JLabel();
         BTNLOGIN = new javax.swing.JButton();
         pwdPassword = new javax.swing.JPasswordField();
+        jblNombreUniversidad = new javax.swing.JLabel();
+        jLabel1 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setBackground(new java.awt.Color(51, 153, 255));
         getContentPane().setLayout(new java.awt.GridBagLayout());
 
         pnlLogin.setBackground(new java.awt.Color(0,0,0,150));
 
-        lblTituloLogin.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        lblTituloLogin.setForeground(new java.awt.Color(255, 255, 255));
-        lblTituloLogin.setText("SISTEMA DE ASISTENCIA ");
+        lblImagenLogoLogin.setIcon(new javax.swing.ImageIcon(getClass().getResource("/RecursosImagenesSislab/LogoUAI.png"))); // NOI18N
 
-        jLabel4.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        jLabel4.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel4.setText("CORREO:");
+        lblTituloLogin.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        lblTituloLogin.setForeground(new java.awt.Color(255, 255, 255));
+        lblTituloLogin.setText("SISLAB ASSIST");
+
+        jblCorreo.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jblCorreo.setForeground(new java.awt.Color(255, 255, 255));
+        jblCorreo.setText("CORREO:");
 
         txtUsuario.addActionListener(this::txtUsuarioActionPerformed);
 
-        jLabel5.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        jLabel5.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel5.setText("CONTRASEÑA:");
+        jblContraseña.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jblContraseña.setForeground(new java.awt.Color(255, 255, 255));
+        jblContraseña.setText("CONTRASEÑA:");
 
         BTNLOGIN.setBackground(new java.awt.Color(0, 153, 255));
         BTNLOGIN.setText("INICIAR SESIÓN");
         BTNLOGIN.addActionListener(this::BTNLOGINActionPerformed);
 
+        jblNombreUniversidad.setFont(new java.awt.Font("Times New Roman", 1, 18)); // NOI18N
+        jblNombreUniversidad.setForeground(new java.awt.Color(255, 255, 255));
+        jblNombreUniversidad.setText("UNIVERSIDAD AUTÓNOMA DE ICA");
+
+        jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        jLabel1.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel1.setText("¿Olvidaste tu contraseña?");
+        jLabel1.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                jLabel1MouseClicked(evt);
+            }
+        });
+
         javax.swing.GroupLayout pnlLoginLayout = new javax.swing.GroupLayout(pnlLogin);
         pnlLogin.setLayout(pnlLoginLayout);
         pnlLoginLayout.setHorizontalGroup(
             pnlLoginLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlLoginLayout.createSequentialGroup()
-                .addGap(50, 50, 50)
-                .addGroup(pnlLoginLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(pwdPassword)
-                    .addComponent(txtUsuario, javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, pnlLoginLayout.createSequentialGroup()
-                        .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 102, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(0, 0, Short.MAX_VALUE))
-                    .addGroup(pnlLoginLayout.createSequentialGroup()
-                        .addGap(0, 31, Short.MAX_VALUE)
-                        .addGroup(pnlLoginLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(lblImagenLogoLogin, javax.swing.GroupLayout.PREFERRED_SIZE, 207, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(lblTituloLogin))))
-                .addGap(55, 55, 55))
             .addGroup(pnlLoginLayout.createSequentialGroup()
                 .addGroup(pnlLoginLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(pnlLoginLayout.createSequentialGroup()
                         .addGap(53, 53, 53)
-                        .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 68, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addComponent(jblCorreo, javax.swing.GroupLayout.PREFERRED_SIZE, 68, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(pnlLoginLayout.createSequentialGroup()
-                        .addGap(109, 109, 109)
-                        .addComponent(BTNLOGIN, javax.swing.GroupLayout.PREFERRED_SIZE, 124, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addGap(99, 99, 99)
+                        .addComponent(lblTituloLogin)))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addGroup(pnlLoginLayout.createSequentialGroup()
+                .addGap(50, 50, 50)
+                .addGroup(pnlLoginLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(pnlLoginLayout.createSequentialGroup()
+                        .addComponent(jLabel1)
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addGroup(pnlLoginLayout.createSequentialGroup()
+                        .addGroup(pnlLoginLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(pwdPassword)
+                            .addComponent(txtUsuario, javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(javax.swing.GroupLayout.Alignment.LEADING, pnlLoginLayout.createSequentialGroup()
+                                .addComponent(jblContraseña, javax.swing.GroupLayout.PREFERRED_SIZE, 102, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(0, 0, Short.MAX_VALUE)))
+                        .addGap(55, 55, 55))))
+            .addGroup(pnlLoginLayout.createSequentialGroup()
+                .addGap(117, 117, 117)
+                .addComponent(BTNLOGIN, javax.swing.GroupLayout.PREFERRED_SIZE, 127, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, Short.MAX_VALUE))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlLoginLayout.createSequentialGroup()
+                .addContainerGap(33, Short.MAX_VALUE)
+                .addGroup(pnlLoginLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlLoginLayout.createSequentialGroup()
+                        .addComponent(jblNombreUniversidad)
+                        .addGap(28, 28, 28))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlLoginLayout.createSequentialGroup()
+                        .addComponent(lblImagenLogoLogin)
+                        .addGap(96, 96, 96))))
         );
         pnlLoginLayout.setVerticalGroup(
             pnlLoginLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pnlLoginLayout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(lblImagenLogoLogin, javax.swing.GroupLayout.PREFERRED_SIZE, 175, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(55, 55, 55)
-                .addComponent(lblTituloLogin)
+                .addComponent(lblImagenLogoLogin, javax.swing.GroupLayout.PREFERRED_SIZE, 193, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jLabel4)
+                .addComponent(jblNombreUniversidad)
+                .addGap(27, 27, 27)
+                .addComponent(lblTituloLogin)
+                .addGap(18, 18, 18)
+                .addComponent(jblCorreo)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(txtUsuario, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jLabel5)
-                .addGap(18, 18, 18)
+                .addComponent(jblContraseña)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(pwdPassword, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(34, 34, 34)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jLabel1)
+                .addGap(47, 47, 47)
                 .addComponent(BTNLOGIN)
-                .addContainerGap(35, Short.MAX_VALUE))
+                .addContainerGap(63, Short.MAX_VALUE))
         );
 
         getContentPane().add(pnlLogin, new java.awt.GridBagConstraints());
@@ -120,6 +154,20 @@ public class Login extends javax.swing.JFrame {
     private void BTNLOGINActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BTNLOGINActionPerformed
        
     }//GEN-LAST:event_BTNLOGINActionPerformed
+
+    private void jLabel1MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLabel1MouseClicked
+        
+// 1. Creamos la vista
+        VistaLogin.RecuperarPassword ventanaRecuperar = new VistaLogin.RecuperarPassword(this, true);
+
+        // 2. Creamos el controlador y le pasamos la vista
+        ControladorLogin.ControladorRecuperar controlador = new ControladorLogin.ControladorRecuperar(ventanaRecuperar);
+
+        // 3. Centramos y mostramos
+        ventanaRecuperar.setLocationRelativeTo(this);
+        ventanaRecuperar.setVisible(true);
+
+    }//GEN-LAST:event_jLabel1MouseClicked
 
     /**
      * @param args the command line arguments
@@ -159,8 +207,10 @@ public class Login extends javax.swing.JFrame {
     }
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton BTNLOGIN;
-    private javax.swing.JLabel jLabel4;
-    private javax.swing.JLabel jLabel5;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jblContraseña;
+    private javax.swing.JLabel jblCorreo;
+    private javax.swing.JLabel jblNombreUniversidad;
     private javax.swing.JLabel lblImagenLogoLogin;
     private javax.swing.JLabel lblTituloLogin;
     private javax.swing.JPanel pnlLogin;
