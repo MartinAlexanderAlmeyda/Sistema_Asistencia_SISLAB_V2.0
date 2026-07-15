@@ -15,10 +15,9 @@ import javax.swing.JOptionPane;
  */
 public class CONEXION_MYSQL {
 
-   private static final String BASE_DATOS = "SISLAB_AZURE";
-    private static final String USUARIO = "admin_sislab";
-    private static final String PASSWORD = "ProyectoSislab-2026JavaMVC";
-    private static final String URL = "jdbc:mysql://sislab.mysql.database.azure.com:3306/sislab?useSSL=true&trustServerCertificate=true&serverTimezone=UTC";
+   private static final String USUARIO = "uffm415aw9sz2qlm";
+    private static final String PASSWORD = "G6rmjd0VFMYxUgrOr1nx";
+    private static final String URL = "jdbc:mysql://uffm415aw9sz2qlm:G6rmjd0VFMYxUgrOr1nx@bytpx1vyyv2ivsch2z4k-mysql.services.clever-cloud.com:3306/bytpx1vyyv2ivsch2z4k";
 
     public static Connection conectar() {
         Connection conexion = null;

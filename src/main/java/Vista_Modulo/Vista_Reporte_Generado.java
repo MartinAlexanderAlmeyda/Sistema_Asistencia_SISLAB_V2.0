@@ -15,7 +15,6 @@ public class Vista_Reporte_Generado extends javax.swing.JDialog {
 
    private void guardarTablaComoPDF() {
     try {
-        // Configuramos la impresión para que se ajuste al ancho de página
         boolean complete = tablaReporte.print(
             javax.swing.JTable.PrintMode.FIT_WIDTH,
             new java.text.MessageFormat("Reporte de Asistencia Administrador"),
@@ -34,10 +33,12 @@ public class Vista_Reporte_Generado extends javax.swing.JDialog {
      * Creates new form Vista_Reporte_Generado
      */
     public Vista_Reporte_Generado(java.awt.Frame parent, boolean modal) {
-        
-        super(parent, modal);
-        initComponents();
-    }
+    super(parent, modal);
+    
+    initComponents(); 
+    
+}
+    
 
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
@@ -62,13 +63,13 @@ public class Vista_Reporte_Generado extends javax.swing.JDialog {
 
         tablaReporte.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null}
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null}
             },
             new String [] {
-                "LABORATORIO", "CARREA", "DOCENETE", "SEDE", "FECHA", "HORA-INICIO", "CURSO"
+                "LABORATORIO", "CARRERA", "FACULTAD", "SEDE", "FECHA", "HORA-INICIO", "CURSO", "CARRERA"
             }
         ));
         jScrollPane1.setViewportView(tablaReporte);
@@ -94,7 +95,7 @@ public class Vista_Reporte_Generado extends javax.swing.JDialog {
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 836, Short.MAX_VALUE)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 926, Short.MAX_VALUE)
                 .addGap(18, 18, 18)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(btn_imprimir, javax.swing.GroupLayout.PREFERRED_SIZE, 143, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -120,8 +121,8 @@ public class Vista_Reporte_Generado extends javax.swing.JDialog {
                         .addComponent(btn_regresar, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(47, Short.MAX_VALUE))
+                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 356, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(118, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());

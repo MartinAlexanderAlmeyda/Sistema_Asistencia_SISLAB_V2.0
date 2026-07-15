@@ -14,8 +14,7 @@ public class Conexion_prueba {
      */
    public static void main(String[]args) {
         CONEXION_MYSQL conexion = new CONEXION_MYSQL();
-        conexion.conectar();
-    }
+        conexion.conectar();    }
     }
     
 
