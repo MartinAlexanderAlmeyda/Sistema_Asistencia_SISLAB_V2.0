@@ -12,10 +12,9 @@ import javax.swing.JOptionPane;
  * @author marti
  */
 public class ConexionBD {
-    private static final String URL = "jdbc:mysql://sislab.mysql.database.azure.com:3306/sislab?useSSL=true&trustServerCertificate=true&serverTimezone=UTC";
-    private static final String USER = "admin_sislab"; 
-    private static final String PASSWORD = "ProyectoSislab-2026JavaMVC"; 
-
+    private static final String URL = "jdbc:mysql://uffm415aw9sz2qlm:G6rmjd0VFMYxUgrOr1nx@bytpx1vyyv2ivsch2z4k-mysql.services.clever-cloud.com:3306/bytpx1vyyv2ivsch2z4k";
+    private static final String USER = "uffm415aw9sz2qlm"; 
+    private static final String PASSWORD = "G6rmjd0VFMYxUgrOr1nx";
     public static Connection conectar() {
         Connection conexion = null;
         try {

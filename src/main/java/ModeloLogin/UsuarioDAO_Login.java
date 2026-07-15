@@ -4,25 +4,29 @@
  */
 package ModeloLogin;
 import BaseDatosSislab.ConexionBD; 
+import java.sql.CallableStatement;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 public class UsuarioDAO_Login {
     public UsuarioLogin validarLogin(String correo, String password) {
         UsuarioLogin usu = null;
-        String sql = "SELECT u.id_usuario, u.nombres, u.apellidos, u.correo, r.nombre_rol " +
-                     "FROM usuarios u " +
-                     "INNER JOIN roles r ON u.id_rol = r.id_rol " +
-                     "WHERE u.correo = ? AND u.contraseña = ?";
+        
+        // 1. Usamos la sintaxis de llamada a procedimientos 
+        String sql = "{CALL sp_validar_login(?, ?)}";
         
         try {
-            ConexionBD con = new ConexionBD(); 
+            ConexionBD con = new ConexionBD();
             Connection acceso = con.conectar();
-            PreparedStatement ps = acceso.prepareStatement(sql);
-            ps.setString(1, correo);
-            ps.setString(2, password);
             
-            ResultSet rs = ps.executeQuery();
+            // 2. Cambiamos PreparedStatement por CallableStatement
+            CallableStatement cs = acceso.prepareCall(sql);
+            
+            // Pasamos los parámetros tal como lo hacías antes
+            cs.setString(1, correo);
+            cs.setString(2, password);
+            
+            ResultSet rs = cs.executeQuery();
             
             if (rs.next()) {
                 usu = new UsuarioLogin();
@@ -32,11 +36,14 @@ public class UsuarioDAO_Login {
                 usu.setCorreo(rs.getString("correo"));
                 usu.setRolNombre(rs.getString("nombre_rol")); // "Administrativo" o "Docente"
             }
+            
             acceso.close();
+            
         } catch (Exception e) {
             System.out.println("Error en login DAO: " + e.getMessage());
         }
-        return usu; // Retorna nulo si no encontró al usuario, o el objeto si lo encontró
+        
+        return usu;
     }
     
 

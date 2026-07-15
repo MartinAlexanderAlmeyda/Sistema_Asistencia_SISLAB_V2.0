@@ -42,28 +42,46 @@ public class ControladorLogin implements ActionListener{
             UsuarioLogin usuarioLogueado = modeloDao.validarLogin(correo, pass);
             
             if (usuarioLogueado != null) {
-                // Usuario existe
-                JOptionPane.showMessageDialog(vista, "Bienvenido " + usuarioLogueado.getNombres());
+                // Usuario existe, mostramos mensaje de bienvenida
+                JOptionPane.showMessageDialog(vista, "Bienvenido(a) " + usuarioLogueado.getNombres());
                 
-                // Guardamos datos de sesión (opcional, como lo tenías antes)
-                // Sesion.usuarioActual = usuarioLogueado.getCorreo(); 
-                
-                /* Redirigimos según el rol
+                // Redirigimos según el rol del usuario
                 if (usuarioLogueado.getRolNombre().equalsIgnoreCase("Administrativo")) {
-                    MODULO_ROL ventanaAdmin = new MODULO_ROL();
-                    ventanaAdmin.setVisible(true);
+                    
+                    // TODO: Aquí pondrás el código para abrir la ventana del Administrador en el futuro
+                    JOptionPane.showMessageDialog(vista, "Módulo Administrativo en construcción...");
+                    
                 } else if (usuarioLogueado.getRolNombre().equalsIgnoreCase("Docente")) {
-                    REGISTRAR_PRACTICA ventanaDocente = new REGISTRAR_PRACTICA();
+                    
+                    // --- 1. Instanciamos la NUEVA VISTA ---
+                    VistaPractica.RegistrarPractica ventanaDocente = new VistaPractica.RegistrarPractica();
+                    
+                    // --- 2. Instanciamos el NUEVO MODELO ---
+                    ModeloPractica.PracticaDAO modeloPractica = new ModeloPractica.PracticaDAO();
+                    
+                    // --- 3. Preparamos los datos del docente logueado ---
+                    int idProfesor = usuarioLogueado.getIdUsuario();
+                    // Unimos nombre y apellido para que se vea formal en la caja de texto
+                    String nombreCompleto = usuarioLogueado.getNombres() + " " + usuarioLogueado.getApellidos();
+                    
+                    // --- 4. Instanciamos el CONTROLADOR (Inyectando todo) ---
+                    // Usamos la ruta completa para evitar errores de importación
+                    ControladorPractica.ControladorPractica controlador = 
+                            new ControladorPractica.ControladorPractica(ventanaDocente, modeloPractica, idProfesor, nombreCompleto);
+                    
+                    // --- 5. Mostramos la ventana y centramos ---
+                    ventanaDocente.setLocationRelativeTo(null);
                     ventanaDocente.setVisible(true);
-                }*/
+                }
                 
-                vista.dispose(); // Cerramos el login
+                // 6. Finalmente, cerramos la ventana de Login
+                vista.dispose(); 
                 
             } else {
                 JOptionPane.showMessageDialog(vista, "Correo o contraseña incorrectos");
             }
+           
         }
-    }
-    
+    }  
     
 }
