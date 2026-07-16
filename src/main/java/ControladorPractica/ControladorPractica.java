@@ -162,9 +162,22 @@ public class ControladorPractica implements ActionListener {
             // Ahora le estamos pasando los 7 parámetros, incluyendo numPractica
             int idGenerado = modelo.registrarPractica(titulo, numPractica, fecha, horaIn, horaFin, cursoSeleccionado.getIdAsignacion(), labSeleccionado.getIdLaboratorio());
 
-            if (idGenerado > 0) {
+           if (idGenerado > 0) {
                 JOptionPane.showMessageDialog(vista, "Práctica guardada correctamente.");
-                // TODO: Aquí abriremos la ventana de ASISTENCIA de alumnos pasándole el idGenerado
+                
+                // --- ABRIMOS LA VENTANA DE ASISTENCIA ---
+                
+                // 1. Instanciamos la vista y el modelo de Asistencia
+                VistaAsistencia.Asistencia_de_Alumnos ventanaAsistencia = new VistaAsistencia.Asistencia_de_Alumnos();
+                ModeloAsistencia.AsistenciaDAO modeloAsistencia = new ModeloAsistencia.AsistenciaDAO();
+                
+                // 2. Le pasamos el idGenerado (de la práctica) y el idAsignacion (del curso elegido) al nuevo Controlador
+                ControladorAsistencia.ControladorAsistencia controladorAsistencia = 
+                        new ControladorAsistencia.ControladorAsistencia(ventanaAsistencia, modeloAsistencia, idGenerado, cursoSeleccionado.getIdAsignacion());
+                
+                // 3. Mostramos la nueva ventana y cerramos la vieja
+                ventanaAsistencia.setVisible(true);
+                vista.dispose();
                 
             } else {
                 JOptionPane.showMessageDialog(vista, "Error al guardar en la base de datos.");
