@@ -48,8 +48,10 @@ public class ControladorLogin implements ActionListener{
                 // Redirigimos según el rol del usuario
                 if (usuarioLogueado.getRolNombre().equalsIgnoreCase("Administrativo")) {
                     
-                    // TODO: Aquí pondrás el código para abrir la ventana del Administrador en el futuro
-                    JOptionPane.showMessageDialog(vista, "Módulo Administrativo en construcción...");
+                    // Instanciamos y mostramos la vista principal del módulo administrativo
+                    Vista_Modulo.Vista_Modulo_Rol ventanaAdmin = new Vista_Modulo.Vista_Modulo_Rol();
+                    ventanaAdmin.setLocationRelativeTo(null);
+                    ventanaAdmin.setVisible(true);
                     
                 } else if (usuarioLogueado.getRolNombre().equalsIgnoreCase("Docente")) {
                     
